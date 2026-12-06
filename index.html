@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="midu（米度）——堆料堆到有点离谱的百度风搜索首页，内置澎湃OS模式。" />
+  <meta name="description" content="midu（米度）——堆料堆到有点离谱的百度风搜索首页，内置澎湃OS模式与多款全屏软件。" />
   <title>midu一下，你就堆料</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
@@ -15,13 +15,10 @@
       --line: #e8eaed;
       --baidu-blue: #4e6ef2;
       --baidu-blue-hover: #4662d9;
-      --mi-orange: #ff6900;
       --shadow: 0 2px 12px rgba(32, 33, 36, 0.10);
     }
-
     * { box-sizing: border-box; }
     html, body { min-height: 100%; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -32,17 +29,15 @@
       flex-direction: column;
       overflow-x: hidden;
     }
-
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; }
 
-    /* ---------- 顶部链接与工具栏 ---------- */
     .top-links {
       min-height: 42px;
       display: flex;
       align-items: center;
-      gap: 24px;
-      padding: 0 28px;
+      gap: 22px;
+      padding: 0 24px;
       color: var(--muted);
       font-size: 12px;
       white-space: nowrap;
@@ -51,18 +46,16 @@
     .top-links a:hover, .footer a:hover { color: #1f2937; }
 
     .toolbar {
-      min-height: 62px;
+      min-height: 60px;
       border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 28px;
+      padding: 10px 24px;
       flex-wrap: wrap;
     }
-
     .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
     .toolbar-button {
       min-height: 36px;
       border: 0;
@@ -81,7 +74,6 @@
     }
     .mi-button { background: linear-gradient(135deg, #ff6900, #e53935); }
     .apps-button { background: linear-gradient(135deg, #4e6ef2, #2563eb); }
-
     .coin-button {
       height: 36px;
       padding: 0 14px;
@@ -98,17 +90,15 @@
       transition: transform .16s ease, box-shadow .16s ease;
     }
 
-    /* ---------- 首页主体（百度 midu 风格） ---------- */
     .home-main {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: clamp(56px, 10vh, 110px) 20px 60px;
+      padding: clamp(50px, 9vh, 100px) 20px 56px;
     }
-
     .midu-logo {
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -129,7 +119,6 @@
       margin: 0 2px;
     }
 
-    /* 百度风一体化搜索框 */
     .search-form {
       width: min(650px, 100%);
       height: 46px;
@@ -145,23 +134,8 @@
       border-color: var(--baidu-blue);
       box-shadow: 0 4px 14px rgba(78, 110, 242, 0.14);
     }
-    .search-input-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 0 14px;
-      min-width: 0;
-    }
-    .search-input {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: #202124;
-      font-size: 15px;
-      min-width: 0;
-    }
+    .search-input-wrap { flex: 1; display: flex; align-items: center; padding: 0 14px; min-width: 0; }
+    .search-input { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; color: #202124; font-size: 15px; min-width: 0; }
     .search-input::placeholder { color: #9aa0a6; }
     .baidu-submit-btn {
       width: 108px;
@@ -176,14 +150,7 @@
     }
     .baidu-submit-btn:hover { background: var(--baidu-blue-hover); }
 
-    .quick-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
+    .quick-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .quick-link {
       min-height: 36px;
       display: inline-flex;
@@ -195,16 +162,10 @@
       background: #fff;
       color: #4e535b;
       font-size: 13px;
-      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+      transition: all .16s ease;
     }
-    .quick-link:hover {
-      background: #f5f7ff;
-      border-color: #c7d2fe;
-      color: #2932e1;
-      transform: translateY(-1px);
-    }
+    .quick-link:hover { background: #f5f7ff; border-color: #c7d2fe; color: #2932e1; transform: translateY(-1px); }
 
-    /* 切换澎湃OS 流光按钮 */
     @keyframes hyperFlow {
       0%   { background-position: 0% 50%; }
       50%  { background-position: 100% 50%; }
@@ -216,157 +177,65 @@
       animation: hyperFlow 4.8s ease-in-out infinite;
     }
 
-    /* 国补红底促销区 */
     .promo-section {
       width: 100%;
-      min-height: 220px;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px 32px;
+      padding: 26px 20px 30px;
       text-align: center;
       background: linear-gradient(180deg, #ffffff 0%, #ffffff 14%, #fff5f2 42%, #f4b4a9 74%, #de2910 100%);
     }
-    .promo-title {
-      margin: 0;
-      color: #d71920;
-      font-size: clamp(17px, 2.1vw, 20px);
-      line-height: 1.5;
-      font-weight: 800;
-    }
-    .promo-note {
-      margin: 7px 0 20px;
-      color: #6b7280;
-      font-size: 11px;
-    }
+    .promo-title { margin: 0; color: #d71920; font-size: clamp(17px, 2.1vw, 20px); line-height: 1.5; font-weight: 800; }
+    .promo-note { margin: 7px 0 18px; color: #6b7280; font-size: 11px; }
     .promo-button {
-      min-width: 142px;
-      min-height: 40px;
-      padding: 0 26px;
-      border: 1px solid rgba(255, 255, 255, .9);
-      border-radius: 999px;
-      background: #fff;
-      color: #c91f1a;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(110, 0, 0, .14);
-      transition: transform .16s ease;
+      min-width: 142px; min-height: 40px; padding: 0 26px;
+      border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px;
+      background: #fff; color: #c91f1a; font-size: 14px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 10px rgba(110, 0, 0, .14); transition: transform .16s ease;
     }
     .promo-button:hover { transform: translateY(-1px); }
 
     .footer {
-      width: 100%;
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding: 16px 22px;
-      border-top: 1px solid #e5e5e5;
-      background: #f3f3f3;
-      color: #6b7280;
-      font-size: 12px;
+      width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 24px; padding: 16px 22px; border-top: 1px solid #e5e5e5;
+      background: #f3f3f3; color: #6b7280; font-size: 12px;
     }
 
-    /* ---------- 右侧可展开电车福利 ---------- */
+    /* 右侧电车福利 */
     .welfare-widget {
-      position: fixed;
-      z-index: 30;
-      top: 50%;
-      right: 0;
-      display: flex;
-      flex-direction: row-reverse;
-      align-items: center;
-      transform: translateY(-50%);
-      pointer-events: none;
+      position: fixed; z-index: 30; top: 50%; right: 0; display: flex;
+      flex-direction: row-reverse; align-items: center; transform: translateY(-50%); pointer-events: none;
     }
     .side-welfare {
-      position: relative;
-      z-index: 2;
-      flex: 0 0 42px;
-      width: 42px;
-      min-height: 168px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 9px;
-      border: 1px solid rgba(255, 138, 61, .55);
-      border-right: 0;
-      border-radius: 14px 0 0 14px;
+      position: relative; z-index: 2; flex: 0 0 42px; width: 42px; min-height: 168px;
+      display: flex; align-items: center; justify-content: center; padding: 16px 9px;
+      border: 1px solid rgba(255, 138, 61, .55); border-right: 0; border-radius: 14px 0 0 14px;
       background: linear-gradient(180deg, #fff3e6 0%, #ffd2a6 52%, #ff9b42 100%);
-      color: #9a3412;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: 1px;
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      cursor: pointer;
-      pointer-events: auto;
-      box-shadow: 0 0 12px rgba(255, 125, 41, .35);
-      animation: welfare-bob 3.2s ease-in-out infinite;
-      transition: all .25s ease;
+      color: #9a3412; font-size: 13px; font-weight: 800; line-height: 1.25; letter-spacing: 1px;
+      writing-mode: vertical-rl; text-orientation: upright; cursor: pointer; pointer-events: auto;
+      box-shadow: 0 0 12px rgba(255, 125, 41, .35); animation: welfare-bob 3.2s ease-in-out infinite;
     }
-    @keyframes welfare-bob {
-      0%, 100% { transform: translateY(-2px) rotate(-1deg); }
-      50% { transform: translateY(3px) rotate(1.3deg); }
-    }
+    @keyframes welfare-bob { 0%, 100% { transform: translateY(-2px) rotate(-1deg); } 50% { transform: translateY(3px) rotate(1.3deg); } }
     .side-close { display: none; font-size: 22px; line-height: 1; font-weight: 400; }
     .welfare-drawer {
-      width: 0;
-      max-width: calc(100vw - 54px);
-      height: 132px;
-      display: flex;
-      align-items: stretch;
-      gap: 10px;
-      overflow: hidden;
-      padding: 0;
-      border: 0 solid rgba(255, 138, 61, .45);
-      border-radius: 16px 0 0 16px;
-      background: rgba(255, 249, 242, .92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      opacity: 0;
-      pointer-events: none;
-      box-shadow: 0 8px 26px rgba(154, 52, 18, .18);
+      width: 0; max-width: calc(100vw - 54px); height: 132px; display: flex; align-items: stretch; gap: 10px;
+      overflow: hidden; padding: 0; border: 0 solid rgba(255, 138, 61, .45); border-radius: 16px 0 0 16px;
+      background: rgba(255, 249, 242, .92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      opacity: 0; pointer-events: none; box-shadow: 0 8px 26px rgba(154, 52, 18, .18);
       transition: width .38s cubic-bezier(.2, .75, .25, 1), padding .3s ease, opacity .22s ease;
     }
-    .welfare-widget.is-open .welfare-drawer {
-      width: min(500px, calc(100vw - 54px));
-      padding: 10px;
-      border-width: 1px 0 1px 1px;
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .welfare-widget.is-open .side-welfare {
-      min-height: 132px;
-      padding: 8px;
-      border-radius: 0;
-      animation: none;
-      transform: none;
-    }
+    .welfare-widget.is-open .welfare-drawer { width: min(500px, calc(100vw - 54px)); padding: 10px; border-width: 1px 0 1px 1px; opacity: 1; pointer-events: auto; }
+    .welfare-widget.is-open .side-welfare { min-height: 132px; padding: 8px; border-radius: 0; animation: none; transform: none; }
     .welfare-widget.is-open .side-label { display: none; }
     .welfare-widget.is-open .side-close { display: inline; }
 
-    /* ---------- 澎湃 OS (HyperOS) 模式 ---------- */
-    @keyframes hyperAuroraA {
-      0%   { transform: translate(-8%, -6%) scale(1); }
-      50%  { transform: translate(16%, 14%) scale(1.18); }
-      100% { transform: translate(-4%, 20%) scale(0.96); }
-    }
-    @keyframes hyperAuroraB {
-      0%   { transform: translate(8%, -8%) scale(1.04); }
-      50%  { transform: translate(-16%, 14%) scale(1.2); }
-      100% { transform: translate(10%, 22%) scale(1); }
-    }
-    @keyframes hyperAuroraC {
-      0%   { transform: translate(-10%, 10%) scale(0.95); }
-      50%  { transform: translate(14%, -12%) scale(1.14); }
-      100% { transform: translate(-6%, -4%) scale(1.06); }
-    }
+    /* 澎湃 OS 白色动态流光 */
+    @keyframes hyperAuroraA { 0% { transform: translate(-8%, -6%) scale(1); } 50% { transform: translate(16%, 14%) scale(1.18); } 100% { transform: translate(-4%, 20%) scale(0.96); } }
+    @keyframes hyperAuroraB { 0% { transform: translate(8%, -8%) scale(1.04); } 50% { transform: translate(-16%, 14%) scale(1.2); } 100% { transform: translate(10%, 22%) scale(1); } }
+    @keyframes hyperAuroraC { 0% { transform: translate(-10%, 10%) scale(0.95); } 50% { transform: translate(14%, -12%) scale(1.14); } 100% { transform: translate(-6%, -4%) scale(1.06); } }
     .hos-blob-a { animation: hyperAuroraA 13s ease-in-out infinite alternate; }
     .hos-blob-b { animation: hyperAuroraB 16s ease-in-out infinite alternate; }
     .hos-blob-c { animation: hyperAuroraC 19s ease-in-out infinite alternate; }
@@ -381,18 +250,15 @@
       box-shadow: 0 10px 32px rgba(255, 105, 0, 0.08), 0 4px 18px rgba(78, 110, 242, 0.08);
     }
 
-    /* ---------- 搜索结果页 ---------- */
     body.show-results > .top-links,
     body.show-results > .toolbar,
     body.show-results > .home-main,
     body.show-results > .promo-section,
     body.show-results > .footer,
-    body.show-results > .welfare-widget {
-      display: none !important;
-    }
+    body.show-results > .welfare-widget { display: none !important; }
 
     @media (max-width: 600px) {
-      .top-links { gap: 16px; padding: 0 16px; }
+      .top-links { gap: 15px; padding: 0 16px; }
       .toolbar { padding: 10px 16px; }
       .baidu-submit-btn { width: 88px; flex-basis: 88px; font-size: 14px; }
       .welfare-drawer { height: 122px; }
@@ -404,23 +270,26 @@
   <!-- 顶部导航 -->
   <nav class="top-links" aria-label="顶部导航">
     <a href="#" data-action="leijun">雷军爷爷</a>
-    <a href="#" data-action="leica">徕卡视界</a>
-    <a href="#" data-action="huawei">华为官网</a>
-    <a href="#" data-action="specs">硬件参数</a>
-    <a href="#" data-action="rush">23:30 抢购</a>
+    <a href="#" data-fullapp="leica">徕卡相机</a>
+    <a href="#" data-fullapp="shop">小米商城 SU67</a>
+    <a href="#" data-fullapp="specs">硬件参数</a>
+    <a href="#" data-fullapp="mibibi">mibibi</a>
+    <a href="#" data-fullapp="mimail">mimail</a>
+    <a href="#" data-fullapp="market">应用市场</a>
+    <a href="#" data-fullapp="rush">23:30 抢购</a>
   </nav>
 
   <!-- 工具栏 -->
   <section class="toolbar" aria-label="快捷入口">
     <div class="toolbar-left">
-      <button class="toolbar-button mi-button" type="button" data-action="mimini">mi mini</button>
-      <button class="toolbar-button apps-button" type="button" data-action="apps">其他应用</button>
+      <button class="toolbar-button mi-button" type="button" data-fullapp="mimini">mi mini AI</button>
+      <button class="toolbar-button apps-button" type="button" data-action="apps">全屏软件中心</button>
       <button class="coin-button" id="miCoinBtn" type="button" title="点击领取每日米币补贴">
         <span>米</span>
         <span id="miCoinCount" class="bg-white/60 px-2 py-0.5 rounded-full text-xs">199</span>
       </button>
     </div>
-    <div class="text-xs text-gray-400 hidden sm:block">midu 搜索引擎 v2.0.5 · 堆料版</div>
+    <div class="text-xs text-gray-400 hidden sm:block">midu 搜索引擎 v2.5 · 8 大全屏软件版</div>
   </section>
 
   <!-- 首页主体（百度风 midu） -->
@@ -453,8 +322,7 @@
       <a class="quick-link" href="#" data-search-query="而是服务于人民">而是服务于人民</a>
     </div>
 
-    <!-- 切换澎湃OS 按钮 -->
-    <div class="mt-5 flex justify-center">
+    <div class="mt-5 flex flex-wrap justify-center gap-2.5">
       <button id="hyperOsToggleBtn" type="button" class="hyper-flow-btn px-5 py-2 rounded-full border border-orange-200/80 text-slate-800 text-sm font-extrabold shadow-md hover:scale-[1.03] active:scale-95 transition">
         ✦ 切换澎湃OS
       </button>
@@ -468,11 +336,10 @@
     <button class="promo-button" type="button" data-action="promo">立即领取</button>
   </section>
 
-  <!-- 页脚 -->
   <footer class="footer">
     <a href="#" data-action="about">关于midu🤔</a>
     <a href="#" data-action="support">支持我们😆</a>
-    <a href="#" data-action="rush">23:30抢购新款</a>
+    <a href="#" data-fullapp="rush">23:30抢购新款</a>
   </footer>
 
   <!-- 右侧可展开电车福利 -->
@@ -484,7 +351,7 @@
     <div class="welfare-drawer" id="welfareDrawer" aria-hidden="true">
       <section class="flex-none w-[148px] sm:w-[162px] bg-white/95 rounded-xl p-3 border border-orange-200 flex flex-col items-center justify-center gap-2 text-center shadow-sm">
         <p class="m-0 text-xs text-slate-600 font-medium leading-snug">买SU67，送极速带锅5个客服</p>
-        <button class="w-full py-1.5 px-2 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-bold transition" type="button" data-action="su67">立即咨询</button>
+        <button class="w-full py-1.5 px-2 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-bold transition" type="button" data-fullapp="shop">去定制 SU67</button>
       </section>
       <section class="flex-1 bg-white/95 rounded-xl p-3 border border-orange-200 flex flex-col items-center justify-center gap-2 text-center shadow-sm">
         <p class="m-0 text-xs text-slate-600 font-medium leading-snug">关注作者得到YU99</p>
@@ -495,60 +362,49 @@
 
   <!-- 全局仿澎湃 OS (Xiaomi HyperOS) 模式 -->
   <section id="hyper-os-shell" class="hidden fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-white text-slate-900">
-    <!-- 澎湃生命感美学：白色底 + 橙金/蓝紫动态流光 -->
     <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0 bg-white">
       <div class="hos-blob-a absolute -top-24 -left-24 w-[58vw] h-[58vw] max-w-[680px] max-h-[680px] rounded-full bg-orange-400/35 blur-[95px]"></div>
       <div class="hos-blob-b absolute top-[12%] -right-24 w-[56vw] h-[56vw] max-w-[640px] max-h-[640px] rounded-full bg-blue-500/30 blur-[100px]"></div>
       <div class="hos-blob-c absolute -bottom-24 left-[22%] w-[60vw] h-[52vw] max-w-[700px] max-h-[620px] rounded-full bg-gradient-to-tr from-amber-300/35 via-indigo-400/25 to-purple-400/30 blur-[105px]"></div>
     </div>
 
-    <!-- 澎湃 OS 顶部状态栏 + 灵动超级岛 -->
     <header class="sticky top-0 z-20 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 bg-white/60 backdrop-blur-xl border-b border-white/80 text-xs shadow-sm">
       <div class="flex items-center gap-2 min-w-0">
-        <span id="hyperClock" class="font-black text-sm text-slate-900">13:03</span>
+        <span id="hyperClock" class="font-black text-sm text-slate-900">13:09</span>
         <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-300/60 text-orange-700 font-bold text-[11px]">Xiaomi HyperOS 2.0</span>
         <span class="text-blue-600 font-bold text-[11px]">5G 堆料版</span>
       </div>
-
-      <!-- 澎湃独具特点：Alive 灵动焦点岛 -->
       <button id="hyperIslandBtn" type="button" class="px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-md hover:scale-105 transition truncate max-w-[48vw]">
         <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse shrink-0"></span>
         <span id="hyperIslandText" class="truncate">SU67 极速带锅中 · 23:30开抢</span>
       </button>
-
       <div class="flex items-center gap-2 shrink-0">
         <span class="hidden md:inline text-[11px] text-slate-600 font-semibold">120W 澎湃秒充 100%</span>
-        <button id="hyperExitBtn" type="button" class="px-3 py-1 rounded-full bg-white/85 hover:bg-white border border-slate-200 text-slate-800 font-bold text-xs shadow-sm transition">
-          退出澎湃OS
-        </button>
+        <button id="hyperExitBtn" type="button" class="px-3 py-1 rounded-full bg-white/85 hover:bg-white border border-slate-200 text-slate-800 font-bold text-xs shadow-sm transition">退出澎湃OS</button>
       </div>
     </header>
 
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 space-y-5">
-      <!-- 澎湃桌面 midu 搜索栏 -->
       <form id="hyperSearchForm" class="hyper-glass rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
         <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-orange-500 to-blue-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow">度</span>
         <input id="hyperSearchInput" type="search" placeholder="midu 澎湃搜索：小米66 Ultra、SU67、雷军..." class="flex-1 bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none min-w-0" />
         <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#4e6ef2] hover:bg-[#4662d9] text-white text-xs font-bold shrink-0 shadow-sm transition">midu一下</button>
       </form>
 
-      <!-- 澎湃大字体时钟 + 控制中心 + 人车家全生态 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- 卡片 1：澎湃锁屏风时钟 & 小爱建议 -->
         <div class="hyper-glass rounded-3xl p-4 flex flex-col justify-between space-y-3">
           <div class="flex items-start justify-between">
             <div>
-              <div id="hyperBigTime" class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">13:03</div>
+              <div id="hyperBigTime" class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">13:09</div>
               <div class="text-xs text-slate-500 mt-0.5">澎湃生命感美学 · 跑分 999 万</div>
             </div>
             <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-300/60 text-orange-700 text-[11px] font-bold">小爱同学</span>
           </div>
           <div class="rounded-2xl bg-white/75 border border-white p-3 text-xs text-slate-700 leading-relaxed">
-            “连夜说服高管提示：今天 23:30 准时抢光新款，建议先去<span class="text-orange-600 font-bold">「硬件参数」</span>看看堆料有多离谱。”
+            “点击下方任意图标即可启动<span class="text-orange-600 font-bold">全屏原生软件</span>：徕卡相机、SU67 选配商城、mibibi 弹幕站、mimail 邮箱全都有！”
           </div>
         </div>
 
-        <!-- 卡片 2：澎湃控制中心 -->
         <div class="hyper-glass rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between text-xs font-bold text-slate-800">
             <span>澎湃控制中心</span>
@@ -564,10 +420,9 @@
           </div>
         </div>
 
-        <!-- 卡片 3：人车家全生态 + 雷总电车福利 -->
         <div class="rounded-3xl p-4 bg-gradient-to-br from-orange-500/80 via-amber-500/75 to-rose-500/80 backdrop-blur-xl border border-white/60 shadow-xl text-white flex flex-col justify-between space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-black tracking-wide">人车家全生态 · 雷总福利</span>
+            <span class="text-sm font-black tracking-wide">人车家全生态 · 全屏直达</span>
             <span class="text-[10px] font-bold bg-white/25 px-2 py-0.5 rounded-full">SU67 联名</span>
           </div>
           <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/25 p-2.5 text-xs space-y-1">
@@ -575,17 +430,16 @@
             <div class="text-[11px] text-white/90">电饭煲当前安兔兔跑分：3,280,000 分</div>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="hyperSu67Btn" class="py-1.5 px-2 rounded-xl bg-white text-orange-700 text-xs font-extrabold shadow hover:brightness-95 transition">SU67 5客服</button>
-            <button type="button" id="hyperRushBtn" class="py-1.5 px-2 rounded-xl bg-slate-900/80 text-amber-300 text-xs font-extrabold shadow hover:bg-slate-900 transition">23:30 抢购</button>
+            <button type="button" id="hyperSu67Btn" class="py-1.5 px-2 rounded-xl bg-white text-orange-700 text-xs font-extrabold shadow hover:brightness-95 transition">SU67 选配商城</button>
+            <button type="button" id="hyperRushBtn" class="py-1.5 px-2 rounded-xl bg-slate-900/80 text-amber-300 text-xs font-extrabold shadow hover:bg-slate-900 transition">23:30 抢购厅</button>
           </div>
         </div>
       </div>
 
-      <!-- 澎湃原生应用矩阵 -->
       <div class="hyper-glass rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between text-xs font-bold text-slate-700 px-1">
-          <span>澎湃 HyperOS 原生应用生态</span>
-          <span class="text-[11px] text-orange-600">全系堆料 · 极致通透</span>
+          <span>澎湃 HyperOS 全屏软件生态（点击全屏运行）</span>
+          <span class="text-[11px] text-orange-600">8 款独立全屏软件</span>
         </div>
         <div id="hyperAppGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-4 text-center"></div>
       </div>
@@ -602,13 +456,13 @@
           <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">AI</span>
           <span class="text-[10px] font-semibold truncate max-w-full">mi mini</span>
         </button>
-        <button type="button" data-hyper-dock="rush" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">抢</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">23:30抢购</span>
+        <button type="button" data-hyper-dock="leica" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-zinc-900 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">L</span>
+          <span class="text-[10px] font-semibold truncate max-w-full">徕卡相机</span>
         </button>
-        <button type="button" data-hyper-dock="leijun" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">雷</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">雷军爷爷</span>
+        <button type="button" data-hyper-dock="shop" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">车</span>
+          <span class="text-[10px] font-semibold truncate max-w-full">小米商城</span>
         </button>
         <button type="button" data-hyper-dock="exit" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
           <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/85 border border-slate-200 text-slate-700 flex items-center justify-center font-black text-xs sm:text-sm shadow-sm">退</span>
@@ -643,31 +497,31 @@
       <section class="divide-y divide-gray-100" aria-label="赞助商搜索结果">
         <article class="py-4">
           <p class="text-xs text-gray-400 mb-1">1. 赞助商：小米应用市场</p>
-          <button type="button" data-action="market" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
+          <button type="button" data-fullapp="market" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
             <strong class="text-[#1769c2]">[小米应用市场]</strong>，下载“所有安卓应用”，用完很通透
           </button>
         </article>
         <article class="py-4">
           <p class="text-xs text-gray-400 mb-1">2. 赞助商：mibibi</p>
-          <button type="button" data-action="mibibi" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
+          <button type="button" data-fullapp="mibibi" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
             <strong class="text-[#1769c2]">[mibibi]</strong>，小米堆料严重，会不会影响性能？
           </button>
         </article>
         <article class="py-4">
           <p class="text-xs text-gray-400 mb-1">3. 赞助商：小爱同学 mi mini</p>
-          <button type="button" data-action="mimini" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
+          <button type="button" data-fullapp="mimini" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
             <strong class="text-[#1769c2]">地表第二强 AI</strong>，不管你问什么问题，她都会跟小米扯上关系。
           </button>
         </article>
         <article class="py-4">
           <p class="text-xs text-gray-400 mb-1">4. 赞助商：mimail</p>
-          <button type="button" data-action="mimail" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
+          <button type="button" data-fullapp="mimail" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
             <strong class="text-[#1769c2]">[mimail]</strong>，叮～雷总给你发了五万条邮件
           </button>
         </article>
         <article class="py-4">
           <p class="text-xs text-gray-400 mb-1">5. 赞助商：高通骁龙</p>
-          <button type="button" data-action="specs" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
+          <button type="button" data-fullapp="specs" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
             <strong class="text-[#1769c2]">这个客户无疑是大的，我不不不我无是兴奋的</strong>
           </button>
         </article>
@@ -683,27 +537,38 @@
         <h2 class="text-2xl sm:text-3xl font-black text-gray-900">小米50Utrla正在热销！</h2>
         <p class="text-xs text-gray-500">23:30分准时抢光</p>
         <p class="text-base sm:text-lg font-bold text-gray-700 max-w-2xl mx-auto">搭载世界上最强大的所有配件，一次我们要干翻华为。</p>
-        <button class="px-8 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-sm font-extrabold shadow transition" type="button" data-action="rush">立即抢购</button>
+        <button class="px-8 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-sm font-extrabold shadow transition" type="button" data-fullapp="rush">进入 23:30 抢购大厅</button>
       </section>
     </div>
   </section>
 
-  <!-- 通用交互模态框（用于丰富所有子功能：mi mini / 硬件参数 / 23:30抢购 / 雷军爷爷 / 徕卡 / 应用生态） -->
-  <div id="appModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div id="appModalBox" class="bg-white/95 backdrop-blur-xl border border-white/60 rounded-2xl max-w-xl w-full max-h-[86vh] flex flex-col overflow-hidden shadow-2xl">
+  <!-- 全屏软件运行容器 (Full-Screen App Engine) -->
+  <div id="fullAppViewer" class="hidden fixed inset-0 z-50 bg-slate-950 flex flex-col">
+    <div class="h-12 px-3 sm:px-5 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="fullAppBackBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold shrink-0 transition">← 返回</button>
+        <span id="fullAppTitle" class="text-sm font-extrabold truncate">全屏软件</span>
+      </div>
+      <div id="fullAppUrl" class="hidden sm:block text-[11px] font-mono text-slate-400 bg-slate-800/80 px-3 py-1 rounded-full truncate max-w-xs">https://midu.com</div>
+      <button id="fullAppCloseBtn" type="button" class="px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold shrink-0 transition">关闭软件</button>
+    </div>
+    <iframe id="fullAppFrame" class="flex-1 w-full h-full border-0 bg-white" title="全屏软件视图"></iframe>
+  </div>
+
+  <!-- 轻量弹窗（用于名言、国补等短提示） -->
+  <div id="appModal" class="hidden fixed inset-0 z-[55] items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white/95 backdrop-blur-xl border border-white/60 rounded-2xl max-w-md w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between gap-3">
-        <h3 id="appModalTitle" class="text-base font-extrabold text-gray-900 truncate">功能中心</h3>
+        <h3 id="appModalTitle" class="text-base font-extrabold text-gray-900 truncate">提示</h3>
         <button id="appModalClose" type="button" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold flex items-center justify-center">×</button>
       </div>
-      <div id="appModalBody" class="p-5 overflow-y-auto space-y-4 text-sm text-gray-700"></div>
+      <div id="appModalBody" class="p-5 overflow-y-auto space-y-3 text-sm text-gray-700"></div>
     </div>
   </div>
 
-  <!-- Toast 提示 -->
   <div id="miToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-lg pointer-events-none"></div>
 
   <script>
-    // ---------- 状态与基础工具 ----------
     let miCoins = 199;
     let hyperOsActive = false;
     const coinCountEl = document.getElementById('miCoinCount');
@@ -715,19 +580,15 @@
       coinCountEl.textContent = miCoins;
       if (reason) showToast(`${reason}（米币 +${n}，当前 ${miCoins}）`);
     }
-
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
     }
+    document.getElementById('miCoinBtn').addEventListener('click', () => addMiCoins(10, 'Are you OK! 每日签到成功'));
 
-    document.getElementById('miCoinBtn').addEventListener('click', () => {
-      addMiCoins(10, 'Are you OK! 每日签到成功');
-    });
-
-    // ---------- midu 搜索与结果页 ----------
+    // ---------- 搜索与结果页 ----------
     const homeSearchForm = document.getElementById('homeSearchForm');
     const homeSearchInput = document.getElementById('homeSearchInput');
     const resultsPage = document.getElementById('resultsPage');
@@ -745,7 +606,6 @@
       resultsPage.setAttribute('aria-hidden', 'false');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
     function closeResults() {
       document.body.classList.remove('show-results');
       resultsPage.classList.add('hidden');
@@ -753,17 +613,12 @@
       if (hyperOsActive) document.getElementById('hyper-os-shell').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
     homeSearchForm.addEventListener('submit', e => { e.preventDefault(); openResults(homeSearchInput.value); });
     resultsSearchForm.addEventListener('submit', e => { e.preventDefault(); openResults(resultsSearchInput.value); });
     document.getElementById('resultsBack').addEventListener('click', closeResults);
     document.getElementById('resultsLogoBack').addEventListener('click', closeResults);
-
     document.querySelectorAll('[data-search-query]').forEach(item => {
-      item.addEventListener('click', e => {
-        e.preventDefault();
-        openResults(item.dataset.searchQuery);
-      });
+      item.addEventListener('click', e => { e.preventDefault(); openResults(item.dataset.searchQuery); });
     });
 
     // ---------- 右侧电车福利抽屉 ----------
@@ -776,7 +631,362 @@
       welfareDrawer.setAttribute('aria-hidden', String(!isOpen));
     });
 
-    // ---------- 通用模态框 ----------
+    // ---------- 8 大全屏软件生成器 ----------
+    const fullAppViewer = document.getElementById('fullAppViewer');
+    const fullAppTitle = document.getElementById('fullAppTitle');
+    const fullAppUrl = document.getElementById('fullAppUrl');
+    const fullAppFrame = document.getElementById('fullAppFrame');
+
+    function closeFullApp() {
+      fullAppViewer.classList.add('hidden');
+      fullAppFrame.srcdoc = '';
+    }
+    document.getElementById('fullAppBackBtn').addEventListener('click', closeFullApp);
+    document.getElementById('fullAppCloseBtn').addEventListener('click', closeFullApp);
+
+    const FULL_APPS = {
+      mimini: {
+        title: 'mi mini AI · 地表第二强人工智能',
+        url: 'https://mimini.midu.com/chat',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-slate-950 text-slate-100 h-screen flex flex-col font-sans">
+          <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+            <div><div class="font-black text-lg text-orange-400">mi mini AI</div><div class="text-xs text-slate-400">不管你问什么，她都会扯到小米堆料上</div></div>
+            <button id="clr" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-slate-300">清空对话</button>
+          </div>
+          <div id="chat" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 max-w-3xl w-full mx-auto">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-sm leading-relaxed">
+              <div class="text-xs font-bold text-orange-400 mb-1">mi mini · 首席堆料官</div>
+              Are you OK！我是地表第二强 AI。你可以点击下方快捷问题，或输入任何问题测试我的“含米量”。
+              <div class="flex flex-wrap gap-2 mt-3">
+                <button class="chip px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs">1 + 1 等于几？</button>
+                <button class="chip px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs">今天适合买什么手机？</button>
+                <button class="chip px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs">电饭煲能跑多少分？</button>
+              </div>
+            </div>
+          </div>
+          <form id="f" class="p-4 border-t border-slate-800 bg-slate-900/80">
+            <div class="max-w-3xl mx-auto flex gap-2">
+              <input id="inp" type="text" placeholder="向 mi mini 提问..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-orange-500">
+              <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 font-bold text-sm">发送</button>
+            </div>
+          </form>
+          <script>
+            const chat = document.getElementById('chat');
+            const replies = [
+              q => '关于「' + q + '」，我连夜说服高管得出的结论是：这必须上小米 66 Ultra！骁龙 9999 至尊版 + 1200W 秒充，原价 1.99 倍国补专享！',
+              q => '「' + q + '」的终极答案就是 23:30 准时抢购小米 50 Ultra，搭配 SU67 极速带锅 5 个客服，人车家全生态通透到家！',
+              q => '提到「' + q + '」，不得不说我们米家智能电饭煲安兔兔跑分高达 328 万分，做出来的米饭都带着徕卡德味暗角！'
+            ];
+            let i = 0;
+            function send(q){
+              if(!q.trim()) return;
+              chat.innerHTML += '<div class="flex justify-end"><div class="bg-blue-600 text-white px-4 py-2.5 rounded-2xl text-sm max-w-[80%]">'+q+'</div></div>';
+              const ans = replies[i++ % replies.length](q);
+              setTimeout(()=>{
+                chat.innerHTML += '<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-sm leading-relaxed"><div class="text-xs font-bold text-orange-400 mb-1">mi mini</div>'+ans+'</div>';
+                chat.scrollTop = chat.scrollHeight;
+              }, 220);
+            }
+            document.getElementById('f').onsubmit = e => { e.preventDefault(); const el = document.getElementById('inp'); send(el.value); el.value=''; };
+            document.querySelectorAll('.chip').forEach(b => b.onclick = () => send(b.textContent));
+            document.getElementById('clr').onclick = () => chat.innerHTML = '<div class="text-center text-xs text-slate-500 py-8">对话已清空，Are you OK？</div>';
+          <\/script>
+        </body></html>`
+      },
+      specs: {
+        title: 'midu 硬件参数中心 · 全屏实验室',
+        url: 'https://specs.midu.com/',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-[#0e0f12] text-zinc-100 min-h-screen p-4 sm:p-8 font-sans">
+          <div class="max-w-3xl mx-auto space-y-5">
+            <div class="border-b border-zinc-800 pb-4 flex items-center justify-between">
+              <div><h1 class="text-2xl font-black text-white">midu 硬件参数中心</h1><p class="text-xs text-zinc-400 mt-1">堆料堆到物理定律都连夜修改 · 独立展开查看</p></div>
+              <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold">纯血堆料库</span>
+            </div>
+            <div id="list" class="space-y-4"></div>
+          </div>
+          <script>
+            const DATA = [
+              { id:'m66', name:'小米 66 Ultra（堆料至尊版）', date:'2026年2月30日', specs:[['处理器','骁龙 9999 至尊版（跑分 1,999 万）'],['屏幕','6.9 英寸 8K 360Hz（亮度 9000 尼特，可当远光灯）'],['影像','徕卡 Summilux 10 英寸超大底（镜头模组占机身 85%）'],['快充','1200W 澎湃秒充，0.3 秒充满（附赠小型灭火器）'],['价格','¥6,999（一九九折国补后仅需 ¥13,928）']] },
+              { id:'su67', name:'小米 SU67（极速带锅版）', date:'2026年11月31日', specs:[['电机','超级 V12s 电机，零百加速 0.8 秒'],['车机','标配 5 个极速带锅客服与车载电磁炉'],['续航','1999 公里（*实验室下坡顺风空挡测得）'],['智驾','HyperPilot 99.0（连夜说服交警版）']] },
+              { id:'r999', name:'REDMI Turbo 999（焊门员）', date:'2027年0月1日', specs:[['定位','把友商大门焊死并把门框一起拆走'],['电池','18,000mAh 金沙江电池（可给 SU67 反向充电）'],['散热','机身背部直连 12cm 台式机机箱风扇']] },
+              { id:'rice', name:'米家智能电饭煲 Pro Max', date:'2026年6月31日', specs:[['芯片','澎湃 R1 煮饭协处理器，安兔兔跑分 3,280,000'],['屏幕','锅盖配备 4K 120Hz 柔性屏，煮饭时可刷 mibibi'],['特色','支持徕卡滤镜模式，煮出的米饭自带 40% 暗角']] }
+            ];
+            const openSet = new Set(['m66']);
+            function render(){
+              document.getElementById('list').innerHTML = DATA.map(d => {
+                const on = openSet.has(d.id);
+                return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 space-y-3">' +
+                  '<div class="flex items-center justify-between gap-3"><div><div class="text-lg font-black text-white">'+d.name+'</div><div class="text-xs text-zinc-400 mt-0.5">发布时间：'+d.date+'</div></div>' +
+                  '<button data-id="'+d.id+'" class="tg px-4 py-2 rounded-xl bg-[#4e6ef2] hover:bg-blue-600 text-white text-xs font-bold shrink-0">'+(on?'收起参数':'查看参数')+'</button></div>' +
+                  (on ? '<div class="pt-3 border-t border-zinc-800 space-y-2 text-sm">'+d.specs.map(s=>'<div><span class="text-orange-400 font-bold">'+s[0]+'：</span><span class="text-zinc-200">'+s[1]+'</span></div>').join('')+'</div>' : '') +
+                '</div>';
+              }).join('');
+              document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{ const id=b.dataset.id; openSet.has(id)?openSet.delete(id):openSet.add(id); render(); });
+            }
+            render();
+          <\/script>
+        </body></html>`
+      },
+      mibibi: {
+        title: 'mibibi · (゜-゜)つロ 干杯小米堆料',
+        url: 'https://www.mibibi.com/',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+        <style>@keyframes dm{from{transform:translateX(100%)}to{transform:translateX(-160%)}}.dm{position:absolute;white-space:nowrap;font-weight:800;text-shadow:1px 1px 2px #000;animation:dm 6s linear infinite;}</style></head>
+        <body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+          <header class="bg-white border-b px-4 sm:px-6 h-14 flex items-center justify-between gap-3 sticky top-0 z-20">
+            <div class="text-xl font-black text-[#fb7299]">mibibi <span class="text-xs text-orange-500 font-bold">堆料弹幕站</span></div>
+            <div class="flex gap-2 text-xs font-bold">
+              <button class="tab px-3 py-1 rounded-full bg-[#fb7299] text-white" data-c="all">全部</button>
+              <button class="tab px-3 py-1 rounded-full bg-slate-100" data-c="tech">硬核堆料</button>
+              <button class="tab px-3 py-1 rounded-full bg-slate-100" data-c="car">SU67</button>
+            </div>
+          </header>
+          <main class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+            <div class="rounded-2xl overflow-hidden bg-zinc-950 text-white shadow-xl">
+              <div id="stage" class="relative h-56 sm:h-72 flex flex-col items-center justify-center p-6 text-center overflow-hidden bg-gradient-to-br from-zinc-900 via-slate-900 to-orange-950">
+                <div class="text-xs text-pink-400 font-bold mb-1">正在播放</div>
+                <div id="vtitle" class="text-xl sm:text-2xl font-black z-10">【硬核测评】小米 66 Ultra 10 英寸镜头，能把地球拍穿吗？</div>
+                <div id="dmlayer" class="absolute inset-0 pointer-events-none"></div>
+              </div>
+              <form id="dmform" class="p-3 bg-zinc-900 flex gap-2">
+                <input id="dminp" type="text" placeholder="发一条弹幕（例如：Are you OK!）" class="flex-1 px-3 py-2 rounded-xl bg-zinc-800 text-xs text-white focus:outline-none">
+                <button class="px-4 py-2 rounded-xl bg-[#fb7299] text-white text-xs font-bold">发射弹幕</button>
+              </form>
+            </div>
+            <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </main>
+          <script>
+            const VIDS = [
+              {cat:'tech', title:'【硬核测评】小米 66 Ultra 10 英寸镜头，能把地球拍穿吗？', up:'极客堆料菌', views:'888万'},
+              {cat:'car', title:'SU67 极速带锅测试：零百 0.8 秒高压锅会不会飞出去？', up:'雷总车友会', views:'666万'},
+              {cat:'tech', title:'电饭煲跑分 328 万！HyperOS 连夜说服高管现场实录', up:'AreYouOK电台', views:'999万'},
+              {cat:'tech', title:'1200W 秒充 0.3 秒充满，隔壁小区电压直接跌落 20%', up:'物理定律受害者', views:'520万'},
+              {cat:'car', title:'23:30 抢购新款全记录：0.001 秒准时售罄的艺术', up:'手速测试员', views:'410万'},
+              {cat:'tech', title:'一九九折（原价1.99倍）国补到底有多划算？深度精算', up:'情怀理财师', views:'330万'}
+            ];
+            let cur = 'all';
+            function spawn(t, top){ const el=document.createElement('div'); el.className='dm text-sm text-white'; el.style.top=top+'%'; el.textContent=t; document.getElementById('dmlayer').appendChild(el); }
+            ['Are you OK!!','电饭煲跑分328万','连夜说服高管','1.99折血赚'].forEach((t,i)=>spawn(t, 15+i*20));
+            function render(){
+              const list = cur==='all'?VIDS:VIDS.filter(v=>v.cat===cur);
+              document.getElementById('grid').innerHTML = list.map((v,idx)=>'<button data-t="'+v.title+'" class="vc text-left bg-white p-3.5 rounded-xl border hover:border-pink-400 transition space-y-2"><div class="h-28 rounded-lg bg-gradient-to-br from-pink-500/80 to-orange-500/80 text-white p-3 flex items-end font-bold text-xs">'+v.views+' 播放</div><div class="font-bold text-sm line-clamp-2">'+v.title+'</div><div class="text-xs text-slate-400">UP：'+v.up+'</div></button>').join('');
+              document.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{ document.getElementById('vtitle').textContent=b.dataset.t; spawn('空降成功！', 40); });
+            }
+            document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ cur=b.dataset.c; document.querySelectorAll('.tab').forEach(x=>x.className=x===b?'tab px-3 py-1 rounded-full bg-[#fb7299] text-white':'tab px-3 py-1 rounded-full bg-slate-100'); render(); });
+            document.getElementById('dmform').onsubmit=e=>{ e.preventDefault(); const i=document.getElementById('dminp'); spawn(i.value.trim()||'堆料太猛了！', 15+Math.random()*65); i.value=''; };
+            render();
+          <\/script>
+        </body></html>`
+      },
+      market: {
+        title: '小米应用市场 · 用完很通透',
+        url: 'https://app.mi.com/',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-slate-50 text-slate-900 min-h-screen font-sans p-4 sm:p-8">
+          <div class="max-w-4xl mx-auto space-y-5">
+            <div class="rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+              <div><h1 class="text-2xl font-black">小米应用市场</h1><p class="text-xs text-orange-100 mt-1">下载“所有安卓应用”，顺便赠送 8 个米系工具，用完很通透</p></div>
+              <input id="q" type="search" placeholder="搜索应用..." class="px-4 py-2 rounded-full text-slate-900 text-xs w-56 focus:outline-none">
+            </div>
+            <div id="grid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+          </div>
+          <script>
+            const APPS = [
+              {name:'安兔兔电饭煲版', desc:'测一测你家电饭煲跑分过没过300万', tag:'装机必备', color:'bg-orange-500'},
+              {name:'高管说服器 Pro', desc:'一键自动连夜说服高管降价/涨价', tag:'效率工具', color:'bg-blue-600'},
+              {name:'23:30 抢购闹钟', desc:'提前 0.001 秒提醒你即将售罄', tag:'抢购神器', color:'bg-red-600'},
+              {name:'徕卡暗角生成器', desc:'任何照片一键添加 50% 德味黑边', tag:'摄影修图', color:'bg-zinc-900'},
+              {name:'SU67 电磁炉管家', desc:'手机远程控制后备箱高压锅煲汤', tag:'人车家', color:'bg-emerald-600'},
+              {name:'友商对比助手', desc:'自动生成友商不如小米的 99 条理由', tag:'社交娱乐', color:'bg-purple-600'}
+            ];
+            let query = '';
+            function render(){
+              const list = APPS.filter(a=>!query||a.name.includes(query)||a.desc.includes(query));
+              document.getElementById('grid').innerHTML = list.map((a,idx)=>'<div class="bg-white rounded-2xl p-4 border shadow-sm flex flex-col justify-between space-y-3"><div class="flex items-start gap-3"><div class="w-11 h-11 rounded-xl '+a.color+' text-white font-black flex items-center justify-center shrink-0">'+a.name[0]+'</div><div><div class="font-bold text-sm">'+a.name+'</div><div class="text-[11px] text-orange-600 font-semibold">'+a.tag+'</div></div></div><p class="text-xs text-slate-500">'+a.desc+'</p><button class="inst w-full py-2 rounded-xl bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-600 font-bold text-xs transition">立即安装</button></div>').join('');
+              document.querySelectorAll('.inst').forEach(b=>b.onclick=()=>{ b.textContent='安装中(附赠8个工具)...'; b.disabled=true; setTimeout(()=>{ b.textContent='✓ 已安装（很通透）'; b.className='w-full py-2 rounded-xl bg-emerald-500 text-white font-bold text-xs'; }, 650); });
+            }
+            document.getElementById('q').oninput=e=>{ query=e.target.value.trim(); render(); };
+            render();
+          <\/script>
+        </body></html>`
+      },
+      mimail: {
+        title: 'mimail · 雷总给你发了五万条邮件',
+        url: 'https://mail.mi.com/inbox',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-slate-100 text-slate-900 h-screen flex flex-col font-sans">
+          <header class="bg-white border-b px-5 h-14 flex items-center justify-between">
+            <div class="font-black text-lg text-blue-600">mimail <span class="text-xs text-slate-400 font-normal">未读 50,000+</span></div>
+            <button id="comp" class="px-4 py-1.5 rounded-full bg-orange-500 text-white text-xs font-bold">写邮件给雷总</button>
+          </header>
+          <div class="flex-1 max-w-4xl w-full mx-auto p-4 grid md:grid-cols-3 gap-4 overflow-hidden">
+            <div id="list" class="bg-white rounded-2xl border divide-y overflow-y-auto"></div>
+            <div id="detail" class="md:col-span-2 bg-white rounded-2xl border p-5 overflow-y-auto text-sm text-slate-700">选择左侧一封邮件查看内容。</div>
+          </div>
+          <script>
+            const MAILS = [
+              {from:'雷军爷爷', sub:'Are you OK? 第 50000 封问候', time:'刚刚', body:'同学你好，我昨晚又连夜说服了高管，今天所有小米手机统一打一九九折（原价1.99倍），记得 23:30 来抢！'},
+              {from:'小米商城客服', sub:'您的 1.99 折国补券已自动翻倍', time:'10分钟前', body:'尊敬的米粉，原价 ¥6,999 的小米 66 Ultra，补贴后仅需 ¥13,928，买到就是赚到！'},
+              {from:'SU67 极速带锅部', sub:'您预约的 5 个带锅客服已上车', time:'1小时前', body:'零百加速 0.8 秒，高压锅已固定在后备箱，欢迎随时试驾并顺便煲一锅排骨汤。'},
+              {from:'友商公关部', sub:'华为官网诚邀您互相引流', time:'昨天', body:'你们米度搜索结果第 6 条帮我们挂了官网，我们也把你们放在了显眼位置，祝友谊长存！'}
+            ];
+            function render(){
+              document.getElementById('list').innerHTML = MAILS.map((m,i)=>'<button data-i="'+i+'" class="mr w-full text-left p-3.5 hover:bg-blue-50 transition"><div class="flex justify-between text-xs text-slate-400"><span>'+m.from+'</span><span>'+m.time+'</span></div><div class="font-bold text-sm text-slate-900 mt-1 truncate">'+m.sub+'</div></button>').join('');
+              document.querySelectorAll('.mr').forEach(b=>b.onclick=()=>{ const m=MAILS[b.dataset.i]; document.getElementById('detail').innerHTML='<h2 class="text-lg font-black text-slate-900">'+m.sub+'</h2><div class="text-xs text-slate-400 mt-1 mb-4">发件人：'+m.from+' · '+m.time+'</div><p class="leading-relaxed">'+m.body+'</p>'; });
+              document.querySelector('.mr').click();
+            }
+            document.getElementById('comp').onclick=()=>{ MAILS.unshift({from:'我（发送给雷总）', sub:'什么时候不缺货？', time:'刚刚', body:'雷总您好，请问今晚 23:30 能不能让我抢到一台？\n\n[系统自动回复]：23:30:00.001 已准时抢光，谢谢支持！'}); render(); };
+            render();
+          <\/script>
+        </body></html>`
+      },
+      shop: {
+        title: '小米商城 · SU67 极速带锅选配中心',
+        url: 'https://shop.mi.com/su67',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-white text-slate-900 min-h-screen p-4 sm:p-8 font-sans">
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="rounded-3xl bg-gradient-to-r from-slate-900 to-orange-950 text-white p-6 sm:p-8 space-y-2">
+              <div class="text-xs text-orange-400 font-bold">XIAOMI SU67 · 人车家全生态</div>
+              <h1 class="text-2xl sm:text-3xl font-black">定制你的 SU67（极速带锅版）</h1>
+              <p class="text-xs text-slate-300">零百 0.8 秒 · 买车送 5 个带锅客服 · 可选装 1.99 折国补</p>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-500 mb-2">1. 选择车漆配色</div>
+                <div class="grid grid-cols-3 gap-3">
+                  <button class="col p-3 rounded-xl border-2 border-orange-500 font-bold text-xs" data-p="0">海湾蓝 (+¥0)</button>
+                  <button class="col p-3 rounded-xl border border-slate-200 font-bold text-xs" data-p="8000">连夜红 (+¥8,000)</button>
+                  <button class="col p-3 rounded-xl border border-slate-200 font-bold text-xs" data-p="19999">滚木绿 (+¥19,999)</button>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500 mb-2">2. 选装堆料配件</div>
+                <div class="space-y-2 text-xs">
+                  <label class="flex items-center justify-between p-3 rounded-xl border cursor-pointer"><span><input type="checkbox" class="opt mr-2" data-p="5000" checked> 5 口车载高压锅 + 5 个极速客服</span><span class="font-bold text-orange-600">+¥5,000</span></label>
+                  <label class="flex items-center justify-between p-3 rounded-xl border cursor-pointer"><span><input type="checkbox" class="opt mr-2" data-p="12000"> 车顶太阳能 1200W 秒充电磁炉</span><span class="font-bold text-orange-600">+¥12,000</span></label>
+                  <label class="flex items-center justify-between p-3 rounded-xl border cursor-pointer"><span><input type="checkbox" class="opt mr-2" data-p="215900"> 一九九折国补尊享权（原价翻倍）</span><span class="font-bold text-orange-600">+¥215,900</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border flex flex-wrap items-center justify-between gap-4">
+              <div><div class="text-xs text-slate-500">当前配置总价</div><div id="tot" class="text-3xl font-black text-orange-600">¥220,900</div></div>
+              <button id="buy" class="px-7 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-sm shadow">立即锁单（23:30 发货）</button>
+            </div>
+            <div id="res" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"></div>
+          </div>
+          <script>
+            let base = 215900, col = 0;
+            function calc(){
+              let add = 0;
+              document.querySelectorAll('.opt:checked').forEach(c=>add+=Number(c.dataset.p));
+              document.getElementById('tot').textContent = '¥' + (base + col + add).toLocaleString();
+            }
+            document.querySelectorAll('.col').forEach(b=>b.onclick=()=>{
+              col = Number(b.dataset.p);
+              document.querySelectorAll('.col').forEach(x=>x.className=x===b?'col p-3 rounded-xl border-2 border-orange-500 font-bold text-xs':'col p-3 rounded-xl border border-slate-200 font-bold text-xs');
+              calc();
+            });
+            document.querySelectorAll('.opt').forEach(c=>c.onchange=calc);
+            document.getElementById('buy').onclick=()=>{
+              const r = document.getElementById('res');
+              r.classList.remove('hidden');
+              r.textContent = '锁单成功！5 个极速带锅客服已连夜出发，预计 23:30 准时缺货，请耐心等待！';
+            };
+            calc();
+          <\/script>
+        </body></html>`
+      },
+      leica: {
+        title: '徕卡光影相机 Pro · 德味暗角实验室',
+        url: 'https://leica.midu.com/camera',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-black text-white h-screen flex flex-col font-sans">
+          <div class="p-4 flex items-center justify-between border-b border-zinc-800 text-xs">
+            <span class="font-black text-red-500 tracking-widest">LEICA SUMMILUX · 10 英寸超大底</span>
+            <span id="cnt" class="text-zinc-400">已拍摄 0 张大片</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center p-4">
+            <div id="vf" class="relative w-full max-w-xl aspect-[4/3] rounded-2xl overflow-hidden border border-zinc-700 bg-gradient-to-tr from-zinc-900 via-amber-900/40 to-sky-900/50 flex flex-col items-center justify-center p-6 text-center transition-all">
+              <div id="vig" class="absolute inset-0 pointer-events-none transition-all" style="box-shadow: inset 0 0 90px 35px rgba(0,0,0,0.88);"></div>
+              <div class="text-4xl mb-2 z-10">🍜</div>
+              <div class="text-lg font-black z-10">一碗普通泡面</div>
+              <div id="cap" class="text-xs text-zinc-300 mt-1 z-10">当前滤镜：徕卡经典（自动 50% 暗角）</div>
+              <div id="wm" class="absolute bottom-3 inset-x-4 bg-white text-black px-3 py-1.5 rounded flex items-center justify-between text-[10px] font-bold">
+                <span>XIAOMI 66 ULTRA · LEICA</span><span class="text-red-600">● 24mm f/1.4</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 border-t border-zinc-800 bg-zinc-950 flex flex-wrap items-center justify-center gap-3">
+            <button class="flt px-3 py-1.5 rounded-full bg-red-600 text-xs font-bold" data-v="inset 0 0 90px 35px rgba(0,0,0,0.88)" data-n="徕卡经典（50%暗角）">徕卡经典</button>
+            <button class="flt px-3 py-1.5 rounded-full bg-zinc-800 text-xs font-bold" data-v="inset 0 0 130px 60px rgba(0,0,0,0.96)" data-n="超级黑洞暗角（95%黑边）">超级暗角</button>
+            <button class="flt px-3 py-1.5 rounded-full bg-zinc-800 text-xs font-bold" data-v="inset 0 0 40px 10px rgba(255,200,100,0.35)" data-n="9000尼特手电筒模式">手电筒模式</button>
+            <button id="shutter" class="w-14 h-14 rounded-full bg-white text-black font-black text-xs border-4 border-red-600 active:scale-90 transition">咔嚓</button>
+          </div>
+          <script>
+            let n=0;
+            document.querySelectorAll('.flt').forEach(b=>b.onclick=()=>{
+              document.getElementById('vig').style.boxShadow=b.dataset.v;
+              document.getElementById('cap').textContent='当前滤镜：'+b.dataset.n;
+              document.querySelectorAll('.flt').forEach(x=>x.className=x===b?'flt px-3 py-1.5 rounded-full bg-red-600 text-xs font-bold':'flt px-3 py-1.5 rounded-full bg-zinc-800 text-xs font-bold');
+            });
+            document.getElementById('shutter').onclick=()=>{ n++; document.getElementById('cnt').textContent='已拍摄 '+n+' 张“充满故事感”的泡面大片'; const vf=document.getElementById('vf'); vf.style.opacity='0.4'; setTimeout(()=>vf.style.opacity='1',120); };
+          <\/script>
+        </body></html>`
+      },
+      rush: {
+        title: '23:30 抢购大厅 · 0.001 秒手速挑战',
+        url: 'https://rush.midu.com/',
+        html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
+        <body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-4 font-sans">
+          <div class="max-w-md w-full rounded-3xl bg-zinc-900 border border-zinc-800 p-7 text-center space-y-5 shadow-2xl">
+            <div class="inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-bold">小米 50 Ultra · 23:30:00.001 准时售罄</div>
+            <div id="clk" class="text-4xl sm:text-5xl font-black font-mono tracking-wider">23:29:58</div>
+            <p id="msg" class="text-xs text-zinc-400 leading-relaxed">点击开始倒计时，当画面变红变为 23:30:00 时立刻点击！超过 240ms 即被黄牛脚本抢光。</p>
+            <button id="btn" class="w-full py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-black text-base shadow-lg transition">开始 23:30 抢购</button>
+            <div class="text-xs text-zinc-500 pt-2 border-t border-zinc-800">最佳手速：<span id="best" class="text-amber-400 font-bold">--</span></div>
+          </div>
+          <script>
+            let phase='idle', st=0, tm=null, best=null;
+            const btn=document.getElementById('btn'), clk=document.getElementById('clk'), msg=document.getElementById('msg');
+            btn.onclick=()=>{
+              if(phase==='idle'){
+                phase='wait'; clk.textContent='23:29:59'; btn.textContent='屏住呼吸...'; btn.className='w-full py-3.5 rounded-2xl bg-amber-500 text-black font-black text-base';
+                tm=setTimeout(()=>{ phase='go'; st=performance.now(); clk.textContent='23:30:00.000'; btn.textContent='立即抢购！！'; btn.className='w-full py-3.5 rounded-2xl bg-red-600 text-white font-black text-base scale-105'; }, 1200+Math.random()*1500);
+              } else if(phase==='wait'){
+                clearTimeout(tm); phase='idle'; clk.textContent='抢跑犯规'; msg.textContent='还没到 23:30 就点啦！再试一次。'; btn.textContent='重新开始'; btn.className='w-full py-3.5 rounded-2xl bg-orange-600 text-white font-black text-base';
+              } else {
+                const ms=Math.round(performance.now()-st); phase='idle'; clk.textContent=ms+' ms';
+                if(best===null||ms<best){ best=ms; document.getElementById('best').textContent=best+' ms'; }
+                msg.textContent = ms<=240 ? '神级手速('+ms+'ms)！成功抢到「空气一台 + 5个SU67客服」!' : '遗憾('+ms+'ms)：已于 23:30:00.001 准时售罄！';
+                btn.textContent='再来一局'; btn.className='w-full py-3.5 rounded-2xl bg-orange-600 text-white font-black text-base';
+              }
+            };
+          <\/script>
+        </body></html>`
+      }
+    };
+
+    function openFullApp(key) {
+      const app = FULL_APPS[key];
+      if (!app) return;
+      fullAppTitle.textContent = app.title;
+      fullAppUrl.textContent = app.url;
+      fullAppFrame.srcdoc = app.html;
+      fullAppViewer.classList.remove('hidden');
+      closeAppModal();
+    }
+
+    document.querySelectorAll('[data-fullapp]').forEach(el => {
+      el.addEventListener('click', e => {
+        if (el.tagName === 'A') e.preventDefault();
+        openFullApp(el.dataset.fullapp);
+      });
+    });
+
+    // ---------- 轻量弹窗 ----------
     const appModal = document.getElementById('appModal');
     const appModalTitle = document.getElementById('appModalTitle');
     const appModalBody = document.getElementById('appModalBody');
@@ -793,224 +1003,42 @@
     document.getElementById('appModalClose').addEventListener('click', closeAppModal);
     appModal.addEventListener('click', e => { if (e.target === appModal) closeAppModal(); });
 
-    // ---------- 硬件参数数据（深色独立展开卡片） ----------
-    const MI_SPECS = [
-      {
-        id: 'mi66',
-        name: '小米 66 Ultra（堆料至尊版）',
-        date: '2026年2月30日',
-        items: [
-          ['处理器', '骁龙 9999 至尊版（跑分 1,999 万）'],
-          ['屏幕', '6.9 英寸 8K 360Hz 超级阳光屏（亮度 9000 尼特，可当手电筒）'],
-          ['影像', '徕卡 Summilux 10 英寸超大底（镜头模组占机身 85%）'],
-          ['快充', '1200W 澎湃秒充，0.3 秒充满（附赠灭火器）'],
-          ['售价', '¥6,999（国补一九九折后仅需 ¥13,928）']
-        ]
-      },
-      {
-        id: 'su67',
-        name: '小米 SU67（极速带锅版）',
-        date: '2026年11月31日',
-        items: [
-          ['电机', '超级 V12s 电机，零百加速 0.8 秒'],
-          ['生态', '车内标配 5 个极速带锅客服与电磁炉'],
-          ['续航', '1999 公里（*实验室下坡顺风测得）'],
-          ['智驾', 'HyperPilot 99.0（连夜说服交警版）']
-        ]
-      },
-      {
-        id: 'redmi999',
-        name: 'REDMI Turbo 999（焊门员）',
-        date: '2027年0月1日',
-        items: [
-          ['定位', '把友商大门直接焊死并拆走门框'],
-          ['电池', '18,000mAh 金沙江超级电池（可给电车搭电）'],
-          ['散热', '内置 12 厘米台式机机箱风扇']
-        ]
-      }
-    ];
-    const expandedMiSpecs = new Set(['mi66']);
-
-    function renderSpecsModal() {
-      const cardsHtml = MI_SPECS.map(phone => {
-        const isOpen = expandedMiSpecs.has(phone.id);
-        return `
-          <div class="rounded-xl bg-zinc-900 border border-zinc-700 p-4 text-zinc-100 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-base font-black text-white">${phone.name}</div>
-                <div class="text-xs text-zinc-400">发布时间：${phone.date}</div>
-              </div>
-              <button type="button" data-spec-id="${phone.id}" class="mi-spec-toggle px-3.5 py-1.5 rounded-lg bg-[#4e6ef2] hover:bg-blue-600 text-white text-xs font-bold shrink-0">
-                ${isOpen ? '收起参数' : '查看参数'}
-              </button>
-            </div>
-            ${isOpen ? `<div class="pt-2 border-t border-zinc-800 space-y-1.5 text-xs">${phone.items.map(([k, v]) => `<div><span class="text-orange-400 font-bold">${k}：</span><span class="text-zinc-200">${v}</span></div>`).join('')}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-      openAppModal('midu 硬件参数中心（暗黑实验室）', `<div class="space-y-3 bg-zinc-950 p-3 rounded-xl">${cardsHtml}</div>`);
-      appModalBody.querySelectorAll('.mi-spec-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.specId;
-          if (expandedMiSpecs.has(id)) expandedMiSpecs.delete(id);
-          else expandedMiSpecs.add(id);
-          renderSpecsModal();
-        });
-      });
-    }
-
-    // ---------- mi mini 对话 ----------
-    function openMiMiniModal() {
-      openAppModal('mi mini · 地表第二强 AI', `
-        <div id="mmChatBox" class="h-56 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs leading-relaxed">
-            <strong class="text-orange-600">mi mini：</strong>Are you OK？不管你问 1+1 还是宇宙起源，我都能给你扯到小米手机的极致堆料和 1.99 折国补上。请问吧！
-          </div>
-        </div>
-        <form id="mmForm" class="flex gap-2">
-          <input id="mmInput" type="text" placeholder="问点什么（例如：今天吃什么？）" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-blue-500" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold">发送</button>
-        </form>
-      `);
-      const box = document.getElementById('mmChatBox');
-      document.getElementById('mmForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const inp = document.getElementById('mmInput');
-        const q = inp.value.trim() || '今天吃什么？';
-        inp.value = '';
-        box.innerHTML += `<div class="text-right"><span class="inline-block bg-[#4e6ef2] text-white px-3 py-1.5 rounded-xl text-xs">${q}</span></div>`;
-        setTimeout(() => {
-          box.innerHTML += `<div class="bg-white p-3 rounded-xl border border-slate-200 text-xs leading-relaxed"><strong class="text-orange-600">mi mini：</strong>关于「${q}」，这正是小米 66 Ultra 最强的地方！搭载 1200W 澎湃秒充与 9000 尼特手电筒屏，连夜说服高管后现享一九九折（原价1.99倍）！</div>`;
-          box.scrollTop = box.scrollHeight;
-        }, 220);
-      });
-    }
-
-    // ---------- 23:30 抢购新款小游戏 ----------
-    function openRushModal() {
-      openAppModal('23:30 抢购新款 · 手速测试', `
-        <div class="text-center space-y-4 py-2">
-          <div class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-600 text-xs font-bold">小米 50 Ultra · 每晚 23:30 准时缺货</div>
-          <div id="rushClock" class="text-3xl font-black font-mono text-slate-900">23:29:58</div>
-          <p id="rushMsg" class="text-xs text-slate-600">点击下方按钮开始倒计时，变红瞬间立刻点击抢购！</p>
-          <button id="rushBtn" type="button" class="px-7 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm shadow transition">开始 23:30 抢购</button>
-        </div>
-      `);
-      let phase = 'idle', start = 0, timer = null;
-      const btn = document.getElementById('rushBtn');
-      const clk = document.getElementById('rushClock');
-      const msg = document.getElementById('rushMsg');
-      btn.addEventListener('click', () => {
-        if (phase === 'idle') {
-          phase = 'wait';
-          clk.textContent = '23:29:59';
-          btn.textContent = '准备中...';
-          btn.className = 'px-7 py-3 rounded-xl bg-amber-500 text-white font-extrabold text-sm shadow';
-          timer = setTimeout(() => {
-            phase = 'go';
-            start = performance.now();
-            clk.textContent = '23:30:00.000';
-            btn.textContent = '立即抢购！！';
-            btn.className = 'px-7 py-3 rounded-xl bg-red-600 text-white font-extrabold text-sm shadow scale-105';
-          }, 1200 + Math.random() * 1400);
-        } else if (phase === 'wait') {
-          clearTimeout(timer);
-          phase = 'idle';
-          clk.textContent = '抢跑违规';
-          msg.textContent = '太心急啦！友商黄牛才抢跑，重新来过。';
-          btn.textContent = '重新开始';
-          btn.className = 'px-7 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm shadow';
-        } else if (phase === 'go') {
-          const ms = Math.round(performance.now() - start);
-          phase = 'idle';
-          clk.textContent = `${ms} ms`;
-          if (ms <= 220) {
-            addMiCoins(50, '手速惊人！抢到空气一台');
-            msg.textContent = `你的手速 ${ms}ms！成功抢到「连夜说服高管纪念版空气」一份！`;
-          } else {
-            msg.textContent = `遗憾（${ms}ms）：23:30:00.001 已准时售罄，请明天 23:30 再试。`;
-          }
-          btn.textContent = '再来一局';
-          btn.className = 'px-7 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm shadow';
-        }
-      });
-    }
-
-    // ---------- 统一路由所有动作 ----------
     function handleAction(act) {
-      if (act === 'mimini') openMiMiniModal();
-      else if (act === 'specs') renderSpecsModal();
-      else if (act === 'rush') openRushModal();
-      else if (act === 'leijun') {
+      if (act === 'leijun') {
         openAppModal('雷军爷爷 · 经典名言堂', `
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-900">“Are you OK? Hello, thank you, thank you very much!”</div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">“我连夜说服了高管，决定把原价 1.99 倍的国补专享福利送给大家！”</div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">“友商永远不知道我们在堆料上有多疯狂，我们把电饭煲都装进了汽车里。”</div>
-            <button type="button" onclick="addMiCoins(20, '点赞雷总语录')" class="w-full py-2 rounded-xl bg-orange-500 text-white font-bold text-xs">为雷总点个赞 (+20 米币)</button>
-          </div>
-        `);
-      } else if (act === 'leica') {
-        openAppModal('徕卡视界 · 德味光影实验室', `
-          <div class="rounded-xl bg-zinc-900 text-white p-5 text-center space-y-3">
-            <div class="text-xs text-red-400 font-bold tracking-widest">LEICA SUMMILUX · 光学暗角模拟</div>
-            <div class="h-32 rounded-xl bg-gradient-to-tr from-black via-zinc-700 to-orange-300/60 flex items-center justify-center font-black text-lg border border-white/20">
-              “这一刻，充满了故事感与暗角”
-            </div>
-            <p class="text-xs text-zinc-400">自动开启 40% 暗角 + 红色徕卡水印，拍一碗泡面也能拍出百万纪录片质感。</p>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 font-bold text-orange-900">“Are you OK? Hello, thank you, thank you very much!”</div>
+            <div class="p-3 rounded-xl bg-slate-50 border">“我连夜说服了高管，决定把原价 1.99 倍的国补专享福利送给大家！”</div>
+            <button type="button" onclick="addMiCoins(20, '点赞雷总语录')" class="w-full py-2 rounded-xl bg-orange-500 text-white font-bold">为雷总点个赞 (+20 米币)</button>
           </div>
         `);
       } else if (act === 'huawei') {
-        openAppModal('友商官网传送门 · 华为官网', `
-          <div class="space-y-3 text-center">
-            <p class="text-sm font-bold text-red-600">人都来了，进去看看 14nm 等效 0.00001nm 的友情链接吧！</p>
-            <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900">
-              小米与华为在彼此官网的赞助商广告位已互相包年，主打一个相爱相杀、互相引流。
-            </div>
-          </div>
-        `);
+        openAppModal('友商官网传送门 · 华为官网', '<p class="text-sm font-bold text-red-600">人都来了，进去看看 14nm 等效 0.00001nm 的友情链接吧！</p><p class="text-xs text-slate-500 mt-1">两家已经在彼此官网赞助商广告位互相包年。</p>');
       } else if (act === 'apps') {
-        openAppModal('midu 其他应用矩阵', `
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
-            <button type="button" onclick="handleAction('market')" class="p-3 rounded-xl bg-orange-50 hover:bg-orange-100 font-bold text-xs text-orange-800">小米应用市场</button>
-            <button type="button" onclick="handleAction('mibibi')" class="p-3 rounded-xl bg-pink-50 hover:bg-pink-100 font-bold text-xs text-pink-700">mibibi 弹幕站</button>
-            <button type="button" onclick="handleAction('mimail')" class="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 font-bold text-xs text-blue-700">mimail 五万邮件</button>
-            <button type="button" onclick="handleAction('specs')" class="p-3 rounded-xl bg-zinc-900 text-white font-bold text-xs">硬件参数中心</button>
-            <button type="button" onclick="handleAction('rush')" class="p-3 rounded-xl bg-red-50 hover:bg-red-100 font-bold text-xs text-red-700">23:30 抢购</button>
-            <button type="button" onclick="handleAction('su67')" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 font-bold text-xs text-amber-800">SU67 带锅客服</button>
+        openAppModal('midu 全屏软件中心', `
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+            <button type="button" onclick="openFullApp('mimini')" class="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700">mi mini 全屏 AI</button>
+            <button type="button" onclick="openFullApp('specs')" class="p-3 rounded-xl bg-zinc-900 text-white">硬件参数实验室</button>
+            <button type="button" onclick="openFullApp('mibibi')" class="p-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700">mibibi 弹幕视频站</button>
+            <button type="button" onclick="openFullApp('market')" class="p-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700">小米应用市场</button>
+            <button type="button" onclick="openFullApp('mimail')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700">mimail 五万邮件</button>
+            <button type="button" onclick="openFullApp('shop')" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800">SU67 选配商城</button>
+            <button type="button" onclick="openFullApp('leica')" class="p-3 rounded-xl bg-zinc-800 text-red-400">徕卡相机 Pro</button>
+            <button type="button" onclick="openFullApp('rush')" class="p-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700">23:30 抢购大厅</button>
           </div>
         `);
-      } else if (act === 'market') {
-        openAppModal('小米应用市场', '<p class="text-sm">已为您筛选「所有安卓应用」：安装前会自动弹窗提醒是否需要连带安装 8 个米系推荐工具，用完非常通透。</p>');
-      } else if (act === 'mibibi') {
-        openAppModal('mibibi 热门视频', '<div class="p-4 rounded-xl bg-pink-50 border border-pink-200 space-y-2"><div class="font-bold text-pink-700">【硬核测评】小米堆料这么猛，到底会不会把桌子压塌？</div><p class="text-xs text-slate-600">弹幕：前方高能！9000尼特屏幕已亮瞎摄影师；1200W快充已把插座融化。</p></div>');
-      } else if (act === 'mimail') {
-        openAppModal('mimail 收件箱（99,999+ 未读）', '<div class="space-y-2 text-xs"><div class="p-2.5 rounded-lg bg-slate-50 border"><strong>雷总：</strong>Hello, Are you OK? 刚连夜给你发了 50,000 封新品预约提醒。</div><div class="p-2.5 rounded-lg bg-slate-50 border"><strong>小米商城：</strong>恭喜获得「1.99折（原价1.99倍）」尊享购买资格！</div></div>');
       } else if (act === 'promo') {
         addMiCoins(30, '已领取 1.99 折国补券');
-        openAppModal('国补专享已到账', '<p class="text-sm font-bold text-red-600">恭喜您成功领取「一九九折（原价的 1.99 倍）」国补专享券！</p><p class="text-xs text-gray-500">原价 ¥6,999 的小米 66 Ultra，补贴后仅需 ¥13,928，买到就是赚到！</p>');
-      } else if (act === 'su67') {
-        openAppModal('SU67 极速带锅 5 个客服同时在线', `
-          <div class="space-y-2 text-xs">
-            <div class="p-2.5 rounded-lg bg-orange-50 border border-orange-200"><strong>客服 1 号：</strong>亲，SU67 零百加速 0.8 秒，锅绝对不撒！</div>
-            <div class="p-2.5 rounded-lg bg-orange-50 border border-orange-200"><strong>客服 2 号：</strong>送 5 口高压锅，车机可直接预约煲汤！</div>
-            <div class="p-2.5 rounded-lg bg-orange-50 border border-orange-200"><strong>客服 3~5 号：</strong>正在连夜帮您向高管申请免费加装车顶太阳能电磁炉！</div>
-          </div>
-        `);
+        openAppModal('国补专享已到账', '<p class="text-sm font-bold text-red-600">成功领取「一九九折（原价 1.99 倍）」国补专享券！</p><p class="text-xs text-gray-500">原价 ¥6,999 的小米 66 Ultra，补贴后仅需 ¥13,928！</p>');
       } else if (act === 'about') {
-        openAppModal('关于 midu（米度）', '<p class="text-sm">midu 是一款融合了百度经典排版、小米极致堆料幽默与 Xiaomi HyperOS 澎湃桌面体验的纯前端整活网页。</p>');
+        openAppModal('关于 midu（米度）', '<p class="text-sm">midu 融合了百度经典搜索排版、小米极致堆料幽默、8 款独立全屏软件以及 Xiaomi HyperOS 澎湃桌面模式。</p>');
       } else if (act === 'support') {
         addMiCoins(50, '感谢支持！米币暴涨');
-        openAppModal('支持我们 😆', '<p class="text-sm font-bold text-orange-600">感谢支持！已为您充入 50 枚情怀米币，祝您今晚 23:30 抢购顺利（抢不到也正常）！</p>');
+        openAppModal('支持我们 😆', '<p class="text-sm font-bold text-orange-600">已为您充入 50 枚情怀米币，祝您今晚 23:30 抢购顺利！</p>');
       }
     }
-
     document.querySelectorAll('[data-action]').forEach(el => {
-      el.addEventListener('click', e => {
-        if (el.tagName === 'A') e.preventDefault();
-        handleAction(el.dataset.action);
-      });
+      el.addEventListener('click', e => { if (el.tagName === 'A') e.preventDefault(); handleAction(el.dataset.action); });
     });
 
     // ---------- 澎湃 OS (HyperOS) 模式 ----------
@@ -1037,10 +1065,8 @@
         btn.textContent = '✦ 切换澎湃OS';
       }
     }
-
     document.getElementById('hyperOsToggleBtn').addEventListener('click', () => setHyperOsMode(!hyperOsActive));
     document.getElementById('hyperExitBtn').addEventListener('click', () => setHyperOsMode(false));
-
     document.getElementById('hyperSearchForm').addEventListener('submit', e => {
       e.preventDefault();
       openResults(document.getElementById('hyperSearchInput').value);
@@ -1064,24 +1090,23 @@
       });
     });
 
-    document.getElementById('hyperXiaoaiBtn').addEventListener('click', () => handleAction('mimini'));
-    document.getElementById('hyperSu67Btn').addEventListener('click', () => handleAction('su67'));
-    document.getElementById('hyperRushBtn').addEventListener('click', () => handleAction('rush'));
+    document.getElementById('hyperXiaoaiBtn').addEventListener('click', () => openFullApp('mimini'));
+    document.getElementById('hyperSu67Btn').addEventListener('click', () => openFullApp('shop'));
+    document.getElementById('hyperRushBtn').addEventListener('click', () => openFullApp('rush'));
 
-    // 渲染澎湃桌面应用网格
     (function () {
       const hyperApps = [
-        { label: '硬件参数', badge: '参', color: 'from-orange-500 to-red-500', act: 'specs' },
-        { label: 'mi mini', badge: 'AI', color: 'from-blue-500 to-indigo-600', act: 'mimini' },
-        { label: '23:30抢购', badge: '抢', color: 'from-red-500 to-rose-600', act: 'rush' },
+        { label: '硬件参数', badge: '参', color: 'from-orange-500 to-red-500', full: 'specs' },
+        { label: 'mi mini', badge: 'AI', color: 'from-blue-500 to-indigo-600', full: 'mimini' },
+        { label: '徕卡相机', badge: 'L', color: 'from-zinc-700 to-zinc-900', full: 'leica' },
+        { label: 'SU67商城', badge: '车', color: 'from-red-500 to-orange-600', full: 'shop' },
+        { label: 'mibibi', badge: 'B', color: 'from-pink-400 to-rose-500', full: 'mibibi' },
+        { label: 'mimail', badge: 'M', color: 'from-sky-400 to-blue-600', full: 'mimail' },
+        { label: '应用市场', badge: '市', color: 'from-orange-400 to-amber-500', full: 'market' },
+        { label: '23:30抢购', badge: '抢', color: 'from-red-600 to-rose-700', full: 'rush' },
         { label: '雷军爷爷', badge: '雷', color: 'from-amber-400 to-orange-600', act: 'leijun' },
-        { label: '徕卡视界', badge: 'L', color: 'from-zinc-700 to-zinc-900', act: 'leica' },
-        { label: '应用市场', badge: '市', color: 'from-orange-400 to-amber-500', act: 'market' },
-        { label: 'mibibi', badge: 'B', color: 'from-pink-400 to-rose-500', act: 'mibibi' },
-        { label: 'mimail', badge: 'M', color: 'from-sky-400 to-blue-600', act: 'mimail' },
         { label: '华为官网', badge: '友', color: 'from-red-600 to-red-800', act: 'huawei' },
         { label: '国补1.99折', badge: '补', color: 'from-rose-500 to-red-600', act: 'promo' },
-        { label: 'SU67客服', badge: '车', color: 'from-emerald-400 to-teal-600', act: 'su67' },
         { label: '退出澎湃', badge: '退', color: 'from-slate-500 to-slate-700', act: 'exit' },
       ];
       const grid = document.getElementById('hyperAppGrid');
@@ -1091,7 +1116,8 @@
         btn.className = 'flex flex-col items-center gap-1.5 p-1.5 sm:p-2 rounded-2xl hover:bg-white/60 active:scale-95 transition min-w-0';
         btn.innerHTML = `<span class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${app.color} flex items-center justify-center text-white font-black text-base sm:text-lg shadow-lg border border-white/40">${app.badge}</span><span class="text-[11px] sm:text-xs font-semibold text-slate-800 truncate max-w-full">${app.label}</span>`;
         btn.addEventListener('click', () => {
-          if (app.act === 'exit') setHyperOsMode(false);
+          if (app.full) openFullApp(app.full);
+          else if (app.act === 'exit') setHyperOsMode(false);
           else handleAction(app.act);
         });
         grid.appendChild(btn);
@@ -1101,14 +1127,14 @@
         btn.addEventListener('click', () => {
           const act = btn.dataset.hyperDock;
           if (act === 'exit') setHyperOsMode(false);
-          else handleAction(act);
+          else openFullApp(act);
         });
       });
     })();
 
-    // Esc 关闭弹窗或福利抽屉
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
+      if (!fullAppViewer.classList.contains('hidden')) { closeFullApp(); return; }
       if (!appModal.classList.contains('hidden')) { closeAppModal(); return; }
       if (welfareWidget.classList.contains('is-open')) {
         welfareWidget.classList.remove('is-open');
